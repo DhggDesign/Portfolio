@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- Transición entre páginas (debe ir en el <head>, sin defer) -->
+  <script src="js/transicion_pagina.js"></script>
+
+  <title>Portfolio | Dharman Gil </title>
+  <meta name="description" content="Portfolio de diseño, ilustración y motion graphics. Identidad visual, personajes y animación con carácter.">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- Preloader solo la primera vez por sesión (evita repetirlo al volver a la home) -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      try {
+        if (!sessionStorage.getItem('hmLoaded')) {
+          d.classList.add('hm-loading');
+          // Red de seguridad: si el JS falla, no se queda bloqueado
+          setTimeout(function () { d.classList.remove('hm-loading'); }, 5000);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/Styles.css">
+  <!-- Estilos de la home: se cargan DESPUÉS de Styles.css y solo afectan a body.home-page -->
+  <link rel="stylesheet" href="css/home.css">
+  <!-- Personaje animado del hero -->
+  <link rel="stylesheet" href="css/personaje.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body class="page home-page">
+
+  <!-- PRELOADER -->
+  
+<div class="hm-preloader" id="preloader" aria-hidden="true">
+
+    <span class="hm-preloader__label">Portfolio</span>
+
+    <!-- Personaje animado en el centro -->
+    <div class="hm-preloader__character">
+        <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
+            <source src="./media/personaje_hello.webm" type="video/webm">
+        </video>
+
+        <img
+            src="./media/personaje_hello.webp"
+            alt=""
+            aria-hidden="true"
+            hidden
+        >
+    </div>
+
+    <span class="hm-preloader__count">
+        <span id="preloader-count">0</span>%
+    </span>
+
+</div>
+
+
+  <div data-barba="wrapper">
+
+    <div id="cursor">
+      <div class="cursor-inner">
+        <svg width="16" height="16" viewBox="0 0 24 24">
+          <path d="M9 6l6 6-6 6"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- CONTENIDO BARBA -->
+    <main data-barba="container" data-barba-namespace="home">
+
+
+      <!-- NAVBAR (FUERA BARBA → CORRECTO) -->
+<nav class="custom-navbar" id="navbar">
+
+  <div class="container-fluid">
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <a href="index.html" class="logo-link">
+      <img src="img/Logo_B.jpg" alt="Logo" class="logo">
+    </a>
+
+    <ul class="nav-links">
+      <a href="index.html" class="nav-link">
+        <img src="img/home-hashtag.png" alt="" class="nav-icon">
+      </a>
+      <li><a href="work.html">Proyectos</a></li>
+      <li><a href="contact.html">Contacto | BIO</a></li>
+    </ul>
+
+    <div class="lang-switch">
+      <a href="index.html" class="active">ES</a>
+      <a href="index - EN.html">EN</a>
+    </div>
+
+  </div>
+
+</nav>
+
+  
+    
+
+      <!-- =========================
+           HERO
+      ========================= -->
+
+<section class="intro-section home-intro hm-hero" id="inicio">
+  
+  <div class="hm-hero__main">
+
+    <!-- Animación a la izquierda -->
+    <div class="personaje-wrap" id="pj-wrap">
+      <!-- Chrome / Edge / Firefox: WebM con transparencia (saludo en bucle continuo, sin pausa) -->
+      <video class="personaje" id="pj" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="./media/personaje_hello.webm" type="video/webm">
+      </video>
+      <!-- Safari: WebP animado (js/personaje.js lo activa; en los demás navegadores no se descarga) -->
+      <img class="personaje" id="pj-img" data-src="./media/personaje_hello.webp" alt="" hidden>
+      <span class="pj-bubble" aria-hidden="true">Hello</span>
+    </div>
+
+    <!-- Contenido del hero a la derecha -->
+    <div class="hm-hero__text">
+
+    
+
+      <h1 class="hm-title animate-intro">
+        <span class="hm-line">
+          <span class="hm-line__in">Diseño,</span>
+          <span class="hm-chip hm-chip--design" aria-hidden="true">
+            <i class="hm-shape"></i>
+          </span>
+          <span class="hm-line__in">ilustración</span>
+        </span>
+
+        <span class="hm-line">
+          <span class="hm-chip hm-chip--illustration" aria-hidden="true">
+            <svg viewBox="0 0 100 40" preserveAspectRatio="xMidYMid meet">
+              <path pathLength="1" d="M6 28 C 18 0, 30 0, 40 20 S 62 40, 74 14 S 90 8, 94 20"/>
+            </svg>
+          </span>
+          <span class="hm-line__in">&amp;motion</span>
+          <span class="hm-chip hm-chip--motion" aria-hidden="true">
+            <i class="hm-ball"></i>
+          </span>
+        </span>
+
+        <span class="hm-line">
+          <span class="hm-line__in">con carácter.</span>
+        </span>
+      </h1>
+    
+      <div class="hm-hero__foot">
+       
+        <a href="work.html" class="hm-cta animate-cta">
+          <span>Work</span>
+          <span class="hm-cta__icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </span>
+        </a>
+        
+      </div>
+
+    </div>
+  </div>
+
+    <p class="hm-badge">
+        <span class="hm-badge__dot" aria-hidden="true"></span>
+        Disponible para nuevos proyectos
+    </p>
+
+</section>
+
+      <!-- =========================
+           MARQUEE
+      ========================= -->
+      <div class="hm-marquee" aria-hidden="true">
+        <div class="hm-marquee__track">
+          <div class="hm-marquee__group">
+            <span>¿Tienes una idea?</span><i>✦</i><span>Hagamos que se vea y se mueva</span><i>✦</i><span>Hablemos</span><i>✦</i>
+          </div>
+          <div class="hm-marquee__group">
+            <span>¿Tienes una idea?</span><i>✦</i><span>Hagamos que se vea y se mueva</span><i>✦</i><span>Hablemos</span><i>✦</i>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================
+           SERVICIOS
+      ========================= -->
+      <section class="hm-section hm-services-section" id="servicios">
+        <div class="hm-head">
+          <h2 class="hm-h2">Lo que puedo hacer por tu proyecto</h2>
+        </div>
+
+        <ul class="hm-services">
+          <li>
+            <a href="work.html" class="hm-service">
+              <h3>Diseño gráfico y de marca</h3>
+              <p>Identidades visuales, logotipos y sistemas gráficos que construyen marcas reconocibles y coherentes en cada punto de contacto..</p>
+              <span class="hm-service__arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="work.html" class="hm-service">
+              <h3>Diseño Editorial</h3>
+              <p>Diseño y composición de publicaciones, libros y materiales impresos, cuidando la tipografía, el ritmo visual y cada detalle de la página.</p>
+              <span class="hm-service__arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="work.html" class="hm-service">
+              <h3>Ilustración</h3>
+              <p>Personajes, escenas e ilustraciones originales que transforman ideas en imágenes con estilo propio, desde proyectos editoriales hasta universos visuales de marca.</p>
+              <span class="hm-service__arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="work.html" class="hm-service">
+              <h3>Motion graphics</h3>
+              <p>Animación gráfica y piezas audiovisuales que combinan diseño, ritmo y narrativa para comunicar ideas y dar movimiento a las marcas.</p>
+              <span class="hm-service__arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="work.html" class="hm-service">
+              <h3>Visual | UI</h3>
+              <p>Diseño visual de interfaces y elementos digitales, con especial atención a la composición, la jerarquía visual, la tipografía y la coherencia estética..</p>
+              <span class="hm-service__arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="work.html" class="hm-service">
+              <h3>Edición de video</h3>
+              <p>Montaje y postproducción de vídeos para campañas, presentaciones y contenido digital, cuidando el ritmo, la continuidad y el acabado final.</p>
+              <span class="hm-service__arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+
+<!-- =========================
+     TOOLS / HERRAMIENTAS
+========================= -->
+<section class="hm-section hm-tools-section" id="herramientas">
+
+    <div class="hm-tools__head">
+        <h2 class="hm-tools__title">Software y herramientas</h2>
+    </div>
+
+    <div class="hm-tools__viewport" id="tools-carousel"
+         tabindex="0"
+         role="region"
+         aria-label="Carrusel de herramientas de diseño y desarrollo">
+
+        <div class="hm-tools__track">
+
+            <!-- Grupo original -->
+            <div class="hm-tools__group">
+
+                <div class="hm-tool">
+                    <img src="img/Photoshop.svg"
+                         alt="" loading="lazy">
+                    <span>Photoshop</span>
+                </div>
+
+                <div class="hm-tool">
+                    <img src="img/Ilustrator.svg"
+                         alt="" loading="lazy">
+                    <span>Illustrator</span>
+                </div>
+
+                <div class="hm-tool">
+                    <img src="img/Indesing.svg"
+                         alt="" loading="lazy">
+                    <span>InDesign</span>
+                </div>
+
+                <div class="hm-tool">
+                    <img src="img/AfterEffects.svg"
+                         alt="" loading="lazy">
+                    <span>After Effects</span>
+                </div>
+
+                <div class="hm-tool">
+                    <img src="img/Premiere.svg"
+                         alt="" loading="lazy">
+                    <span>Premiere Pro</span>
+                </div>
+                <div class="hm-tool">
+                    <img src="img/Premiere.svg"
+                         alt="" loading="lazy">
+                    <span>Adobe Media Encore</span>
+                </div>
+
+                <div class="hm-tool">
+                    <img src="https://cdn.simpleicons.org/figma"
+                         alt="" loading="lazy">
+                    <span>Figma</span>
+                </div>
+                <div class="hm-tool">
+                      <img src="img/Visual_Studio_Code_1.35_icon.svg"
+                         alt="" loading="lazy">
+                    <span>Visual Studio Code</span>
+                </div>
+                <div class="hm-tool">
+                      <img src="img/FileZilla_logo.svg"
+                         alt="" loading="lazy">
+                    <span>Filezilla</span>
+                </div>
+                <div class="hm-tool">
+                    <img src="https://cdn.simpleicons.org/html5"
+                         alt="" loading="lazy">
+                    <span>HTML5</span>
+                </div>
+
+                <div class="hm-tool">
+                      <img src="img/CSS3_logo.svg"
+                         alt="" loading="lazy">
+                    <span>CSS3</span>
+                </div>
+
+                <div class="hm-tool">
+                    <img src="https://cdn.simpleicons.org/javascript"
+                         alt="" loading="lazy">
+                    <span>JavaScript</span>
+                </div>
+
+                <div class="hm-tool">
+                    <img src="https://cdn.simpleicons.org/gsap"
+                         alt="" loading="lazy">
+                    <span>GSAP</span>
+                </div>
+
+                <div class="hm-tool">
+                    <img src="https://cdn.simpleicons.org/bootstrap"
+                         alt="" loading="lazy">
+                    <span>Bootstrap</span>
+                </div>
+
+                
+              <!-- AI TOOLS -->
+
+              <div class="hm-tool">
+                  <img src="img/chatgpt.svg"
+                      alt="" loading="lazy">
+                  <span>ChatGPT</span>
+              </div>
+              <div class="hm-tool">
+                  <img src="img/chatgpt.svg"
+                      alt="" loading="lazy">
+                  <span>Sora</span>
+              </div>
+              <div class="hm-tool">
+                  <img src="img/Adobe_Firefly_Logo.svg"
+                      alt="" loading="lazy">
+                  <span>Adobe Firefly</span>
+              </div>
+
+              <div class="hm-tool">
+                  <img src="https://cdn.simpleicons.org/claude"
+                      alt="" loading="lazy">
+                  <span>Claude</span>
+              </div>
+
+              <div class="hm-tool">
+                    <img src="img/runway-ai-icon.svg"
+                      alt="" loading="lazy">
+                  <span>Runway</span>
+              </div>
+
+              <div class="hm-tool">
+                  <img src="https://cdn.simpleicons.org/googlegemini"
+                      alt="" loading="lazy">
+                  <span>Gemini</span>
+              </div>
+
+              <div class="hm-tool">
+                  <img src="img/midjourney-seeklogo.svg"
+                      alt="" loading="lazy">
+                  <span>Midjourney</span>
+              </div>
+
+              
+
+              <div class="hm-tool">
+                  <img src="https://cdn.simpleicons.org/githubcopilot"
+                      alt="" loading="lazy">
+                  <span>GitHub Copilot</span>
+              </div>
+
+
+            </div>
+            <!-- El segundo grupo se genera con JavaScript -->
+
+        </div>
+    </div>
+
+</section>
+
+
+
+      <!-- =========================
+           CONTACTO / FOOTER
+      ========================= -->
+      <footer class="hm-footer" id="contacto">
+        
+
+        <div class="hm-footer__bar">
+          <nav class="hm-footer__links" aria-label="Pie de página">
+            <a href="work.html">Work</a>
+            <a href="contact.html">Contact | BIO</a>
+            <a href="contact.html">Personal</a>
+          </nav>
+          <span class="hm-footer__copy">© 2026 Todos los derechos reservados</span>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+
+
+
+  <!-- SCRIPTS -->
+  <script src="js/navbar.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/despegable_home.js"></script>
+  <script src="js/personaje.js"></script>
+  <script src="js/home.js"></script>
+
+</body>
+</html>
