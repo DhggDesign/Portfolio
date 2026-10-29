@@ -1,0 +1,399 @@
+/* =========================================================
+   CONTACT — estilos de la página de contacto (blanco y negro)
+   Archivo independiente: se carga DESPUÉS de Styles.css y solo
+   afecta a lo que está dentro de .ct. No toca la barra ni el footer.
+========================================================= */
+
+.ct {
+    --ct-ink:  #292D32;
+    --ct-mist: #F4F4F4;
+    --ct-line: rgba(41, 45, 50, 0.16);
+    --ct-pad:  clamp(20px, 5vw, 72px);
+    --ct-display: 'Bricolage Grotesque', 'Space Grotesk', system-ui, sans-serif;
+    --ct-body:    'Inter', system-ui, sans-serif;
+
+    padding: clamp(120px, 14vw, 180px) var(--ct-pad) clamp(56px, 8vw, 110px);
+    background: #fff;
+    color: var(--ct-ink);
+    font-family: var(--ct-body);
+}
+
+.ct *,
+.ct *::before,
+.ct *::after {
+    box-sizing: border-box;
+}
+
+.ct :focus-visible {
+    outline: 2px solid var(--ct-ink);
+    outline-offset: 3px;
+}
+
+
+/* ---------- Hero ---------- */
+
+/* =========================================================
+   CONTACT — estilos de la página de contacto (blanco y negro)
+   Archivo independiente: se carga DESPUÉS de Styles.css y solo
+   afecta a lo que está dentro de .ct. No toca la barra ni el footer.
+========================================================= */
+
+.ct {
+    --ct-ink:  #292D32;
+    --ct-mist: #F4F4F4;
+    --ct-line: rgba(41, 45, 50, 0.16);
+    --ct-pad:  clamp(20px, 5vw, 72px);
+    --ct-display: 'Bricolage Grotesque', 'Space Grotesk', system-ui, sans-serif;
+    --ct-body:    'Inter', system-ui, sans-serif;
+
+    padding: clamp(120px, 14vw, 180px) var(--ct-pad) clamp(56px, 8vw, 110px);
+    background: #fff;
+    color: var(--ct-ink);
+    font-family: var(--ct-body);
+}
+
+.ct *,
+.ct *::before,
+.ct *::after {
+    box-sizing: border-box;
+}
+
+.ct :focus-visible {
+    outline: 2px solid var(--ct-ink);
+    outline-offset: 3px;
+}
+
+
+/* ---------- Hero ---------- */
+
+.ct-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.5fr);
+    gap: clamp(28px, 5vw, 80px);
+    align-items: start;
+    padding-bottom: clamp(56px, 8vw, 110px);
+}
+
+.ct-photo {
+    max-width: 360px;
+    margin: 0;
+    border-radius: clamp(10px, 1.2vw, 18px);
+    background: var(--ct-mist);
+    overflow: hidden;
+}
+
+.ct-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.ct-tag {
+    display: inline-block;
+    margin: 0 0 1.4em;
+    padding: 0.55em 1em;
+    border: 1px solid var(--ct-line);
+    border-radius: 999px;
+    font: 500 0.95rem/1 var(--ct-body);
+}
+
+.ct-title {
+    margin: 0 0 0.6em;
+    max-width: 30ch;
+    font: 500 clamp(1.2rem, 4vw, 3.6rem)/1 var(--ct-display);
+    letter-spacing: -0.045em;
+    color: var(--ct-ink);
+}
+
+.ct-bio {
+    margin: 0 0 2em;
+    max-width: 90ch;
+    font: 400 1.1rem/1.65 var(--ct-body);
+    color: var(--ct-ink);
+    opacity: 0.8;
+}
+
+.ct-lines {
+    margin: 0 0 2em;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--ct-line);
+}
+
+.ct-lines li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    padding: 1em 0;
+    border-bottom: 1px solid var(--ct-line);
+    font: 400 1rem/1.4 var(--ct-body);
+}
+
+.ct-lines span {
+    opacity: 0.55;
+}
+
+.ct-lines a,
+.ct-lines p {
+    margin: 0;
+    color: var(--ct-ink);
+    text-align: right;
+}
+
+.ct-lines a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+
+/* ---------- Botón ---------- */
+
+.ct-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.1em;
+    padding: 0.45em 0.45em 0.45em 1.5em;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ct-ink);
+    color: #fff;
+    font: 500 1rem/1 var(--ct-body);
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.ct-btn:hover {
+    background: #111;
+    color: #fff;
+}
+
+.ct-btn__icon {
+    display: grid;
+    place-items: center;
+    width: 2.9em;
+    height: 2.9em;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ct-ink);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ct-btn:hover .ct-btn__icon {
+    transform: translateX(4px) rotate(-45deg);
+}
+
+
+/* ---------- Formulario ---------- */
+
+.ct-form-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: clamp(28px, 5vw, 80px);
+    padding-top: clamp(40px, 6vw, 80px);
+    border-top: 1px solid var(--ct-line);
+}
+
+.ct-form-section h2 {
+    margin: 0;
+    max-width: 14ch;
+    font: 500 clamp(1.8rem, 3.6vw, 3.2rem)/1.05 var(--ct-display);
+    letter-spacing: -0.04em;
+    color: var(--ct-ink);
+}
+
+.ct-form {
+    display: grid;
+    gap: 28px;
+    max-width: 640px;
+}
+
+.ct-field label {
+    display: block;
+    margin-bottom: 0.5em;
+    font: 500 0.9rem/1 var(--ct-body);
+    opacity: 0.6;
+}
+
+.ct-field input,
+.ct-field textarea {
+    display: block;
+    width: 100%;
+    padding: 0.6em 0;
+    border: 0;
+    border-bottom: 1px solid var(--ct-ink);
+    border-radius: 0;
+    background: transparent;
+    font: 400 1.15rem/1.4 var(--ct-body);
+    color: var(--ct-ink);
+    outline: none;
+    resize: vertical;
+    box-shadow: none;
+}
+
+.ct-field input:focus,
+.ct-field textarea:focus {
+    border-bottom-width: 2px;
+    padding-bottom: calc(0.6em - 1px);
+}
+
+.ct-form .ct-btn {
+    justify-self: start;
+    cursor: pointer;
+}
+
+.ct-note {
+    margin: 0;
+    min-height: 1.4em;
+    font: 400 0.95rem/1.4 var(--ct-body);
+    opacity: 0.75;
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 800px) {
+    .ct-hero,
+    .ct-form-section {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ct-photo {
+        max-width: 280px;
+    }
+
+    .ct-photo img {
+        aspect-ratio: 4 / 5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ct-btn,
+    .ct-btn__icon {
+        transition: none;
+    }
+}
+
+/* ---------- Botón ---------- */
+
+.ct-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.1em;
+    padding: 0.45em 0.45em 0.45em 1.5em;
+    border: 0;
+    border-radius: 999px;
+    background: var(--ct-ink);
+    color: #fff;
+    font: 500 1rem/1 var(--ct-body);
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.ct-btn:hover {
+    background: #111;
+    color: #fff;
+}
+
+.ct-btn__icon {
+    display: grid;
+    place-items: center;
+    width: 2.9em;
+    height: 2.9em;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ct-ink);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ct-btn:hover .ct-btn__icon {
+    transform: translateX(4px) rotate(-45deg);
+}
+
+
+/* ---------- Formulario ---------- */
+
+.ct-form-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: clamp(28px, 5vw, 80px);
+    padding-top: clamp(40px, 6vw, 80px);
+    border-top: 1px solid var(--ct-line);
+}
+
+.ct-form-section h2 {
+    margin: 0;
+    max-width: 14ch;
+    font: 500 clamp(1.8rem, 3.6vw, 3.2rem)/1.05 var(--ct-display);
+    letter-spacing: -0.04em;
+    color: var(--ct-ink);
+}
+
+.ct-form {
+    display: grid;
+    gap: 28px;
+    max-width: 640px;
+}
+
+.ct-field label {
+    display: block;
+    margin-bottom: 0.5em;
+    font: 500 0.9rem/1 var(--ct-body);
+    opacity: 0.6;
+}
+
+.ct-field input,
+.ct-field textarea {
+    display: block;
+    width: 100%;
+    padding: 0.6em 0;
+    border: 0;
+    border-bottom: 1px solid var(--ct-ink);
+    border-radius: 0;
+    background: transparent;
+    font: 400 1.15rem/1.4 var(--ct-body);
+    color: var(--ct-ink);
+    outline: none;
+    resize: vertical;
+    box-shadow: none;
+}
+
+.ct-field input:focus,
+.ct-field textarea:focus {
+    border-bottom-width: 2px;
+    padding-bottom: calc(0.6em - 1px);
+}
+
+.ct-form .ct-btn {
+    justify-self: start;
+    cursor: pointer;
+}
+
+.ct-note {
+    margin: 0;
+    min-height: 1.4em;
+    font: 400 0.95rem/1.4 var(--ct-body);
+    opacity: 0.75;
+}
+
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 800px) {
+    .ct-hero,
+    .ct-form-section {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ct-photo img {
+        aspect-ratio: 4 / 3;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ct-btn,
+    .ct-btn__icon {
+        transition: none;
+    }
+}

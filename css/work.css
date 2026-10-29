@@ -1,0 +1,123 @@
+
+:root {
+    --wk-ink:   #292D32;
+    --wk-mist:  #F4F4F4;
+    --wk-line:  rgba(41, 45, 50, 0.16);
+    --wk-pad:   clamp(20px, 5vw, 72px);
+    --wk-display: 'Bricolage Grotesque', 'Space Grotesk', system-ui, sans-serif;
+    --wk-body:    'Inter', system-ui, sans-serif;
+}
+
+/* Rejilla: se adapta sola (1, 2, 3 o 4 columnas) */
+.contact-projects.work-grid {
+    padding: clamp(90px, 10vw, 130px) var(--wk-pad) clamp(56px, 8vw, 110px);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    column-gap: clamp(16px, 2vw, 28px);
+    row-gap: clamp(36px, 5vw, 64px);
+}
+
+
+/* Filtros (mismos botones y data-filter que usa workspage.js) */
+
+.contact-projects.work-grid .project-filters {
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: clamp(12px, 2vw, 28px) 0 0;
+}
+
+.contact-projects.work-grid .filter-btn {
+    padding: 0.6em 1.15em;
+    border: 1px solid var(--wk-line);
+    border-radius: 999px;
+    font: 500 0.95rem/1 var(--wk-body);
+    letter-spacing: 0;
+    color: var(--wk-ink);
+    opacity: 1;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.contact-projects.work-grid .filter-btn:hover {
+    background: var(--wk-mist);
+    transform: none;
+    opacity: 1;
+}
+
+.contact-projects.work-grid .filter-btn.active {
+    background: var(--wk-ink);
+    border-color: var(--wk-ink);
+    color: #fff;
+}
+
+
+/* Tarjetas */
+
+.contact-projects.work-grid .contact-project-item {
+    gap: 0;
+}
+
+.contact-projects.work-grid .contact-project-image {
+    aspect-ratio: 4 / 3;
+    border-radius: clamp(10px, 1.2vw, 18px);
+    background: var(--wk-mist);
+}
+
+.work-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 14px;
+}
+
+.work-name {
+    margin: 0;
+    font: 500 1.2rem/1.2 var(--wk-display);
+    letter-spacing: -0.02em;
+    color: var(--wk-ink);
+}
+
+.work-tag {
+    font: 400 0.9rem/1.2 var(--wk-body);
+    color: var(--wk-ink);
+    opacity: 0.6;
+    text-align: right;
+}
+
+/* Flecha que aparece al pasar el ratón (sustituye al degradado negro) */
+
+.work-go {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--wk-ink);
+    opacity: 0;
+    transform: scale(0.7) rotate(-90deg);
+    transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.contact-projects.work-grid .contact-project-item:hover .work-go,
+.contact-projects.work-grid .contact-project-item:focus-visible .work-go {
+    opacity: 1;
+    transform: scale(1) rotate(-45deg);
+}
+
+.contact-projects.work-grid .contact-project-item:focus-visible {
+    outline: 2px solid var(--wk-ink);
+    outline-offset: 6px;
+    border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .work-go,
+    .contact-projects.work-grid .filter-btn {
+        transition: none;
+    }
+}

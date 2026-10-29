@@ -1,0 +1,136 @@
+/* =========================================================
+   ZOOM de imágenes en páginas de proyecto
+   Se carga después de project.css. No modifica tus estilos:
+   crea su propio visor (.pj-zoom) y un estado del cursor.
+========================================================= */
+
+/* --- Bloqueo de scroll mientras el visor está abierto --- */
+html.pj-lock { overflow: hidden; }
+html.pj-lock .menu-toggle { visibility: hidden; }   /* el menú móvil queda por encima del visor */
+
+/* --- Visor --- */
+.pj-zoom {
+    position: fixed;
+    inset: 0;
+    z-index: 99990;                       /* por debajo de tu cursor (999999) */
+    background: rgba(255, 255, 255, .97);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .35s ease, visibility 0s linear .35s;
+    touch-action: none;
+    overscroll-behavior: contain;
+    cursor: none !important;
+}
+.pj-zoom.is-open {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .35s ease;
+}
+
+.pj-zoom__img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    max-width: none;
+    transform-origin: 0 0;
+    will-change: transform;
+    user-select: none;
+    -webkit-user-drag: none;
+    touch-action: none;
+    cursor: none !important;
+    box-shadow: 0 24px 70px rgba(17, 17, 17, .14);
+}
+
+/* --- Botones --- */
+.pj-zoom__btn {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(41, 45, 50, .16);
+    background: #fff;
+    color: #111;
+    cursor: none !important;
+    transition: background .25s ease, color .25s ease, transform .25s ease, opacity .25s ease;
+}
+.pj-zoom__btn:hover,
+.pj-zoom__btn:focus-visible {
+    background: #111;
+    color: #fff;
+    outline: none;
+}
+.pj-zoom__close {
+    top: max(20px, env(safe-area-inset-top));
+    right: max(20px, env(safe-area-inset-right));
+}
+.pj-zoom__prev,
+.pj-zoom__next {
+    top: 50%;
+    margin-top: -24px;
+}
+.pj-zoom__prev { left: max(20px, env(safe-area-inset-left)); }
+.pj-zoom__next { right: max(20px, env(safe-area-inset-right)); }
+.pj-zoom__prev:hover { transform: translateX(-3px); }
+.pj-zoom__next:hover { transform: translateX(3px); }
+
+.pj-zoom.is-single .pj-zoom__prev,
+.pj-zoom.is-single .pj-zoom__next,
+.pj-zoom.is-single .pj-zoom__count { display: none; }
+
+.pj-zoom__count {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    text-align: center;
+    font: 500 12px/1 'Inter', system-ui, sans-serif;
+    letter-spacing: .14em;
+    color: #555;
+    pointer-events: none;
+}
+
+/* --- Estados del cursor personalizado (#cursor) --- */
+#cursor.pj-in,
+#cursor.pj-out {
+    width: 60px;
+    height: 60px;
+    background: #111;
+}
+#cursor.pj-in::before,
+#cursor.pj-out::before,
+#cursor.pj-in::after {
+    content: "";
+    position: absolute;
+    background: #fff;
+    border-radius: 2px;
+}
+#cursor.pj-in::before,
+#cursor.pj-out::before { width: 18px; height: 2px; }   /* "−" */
+#cursor.pj-in::after   { width: 2px;  height: 18px; } /* "+" */
+#cursor.pj-in .cursor-inner,
+#cursor.pj-out .cursor-inner { opacity: 0; }
+
+#cursor.pj-btn {
+    width: 44px;
+    height: 44px;
+    background: #292D32;
+}
+
+/* --- Móvil --- */
+@media (max-width: 700px) {
+    .pj-zoom__btn { width: 42px; height: 42px; }
+    .pj-zoom__prev,
+    .pj-zoom__next { margin-top: -21px; }
+    .pj-zoom__prev { left: 10px; }
+    .pj-zoom__next { right: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pj-zoom,
+    .pj-zoom.is-open { transition: none; }
+}
