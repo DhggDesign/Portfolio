@@ -6,10 +6,8 @@
 
   <script src="js/transicion_pagina.js"></script>
 
-  <title>Portfolio</title>
-  <meta name="description" content="Portfolio de diseño, ilustración y motion graphics. Identidad visual, personajes y animación con carácter.">
-  <meta name="theme-color" content="#ffffff">
-
+  <title>Dharman | Diseñador gráfico, ilustrador y motion artist</title>
+  <meta name="description" content="Portfolio de diseño gráfico, identidad visual, ilustración y motion graphics. Proyectos de branding, diseño editorial, animación y diseño de interfaces.">
   <!-- Preloader solo la primera vez por sesión (evita repetirlo al volver a la home) -->
   <script>
     (function () {
@@ -32,6 +30,61 @@
   <link rel="stylesheet" href="css/personaje.css">
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<!-- SEO:start -->
+  <link rel="canonical" href="https://www.tudominio.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="author" content="Dharman">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dharman">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Dharman | Diseñador gráfico, ilustrador y motion artist">
+  <meta property="og:description" content="Portfolio de diseño gráfico, identidad visual, ilustración y motion graphics. Proyectos de branding, diseño editorial, animación y diseño de interfaces.">
+  <meta property="og:url" content="https://www.tudominio.com/">
+  <meta property="og:image" content="https://www.tudominio.com/img/filma_cover.png">
+  <meta property="og:image:alt" content="Dharman | Diseñador gráfico, ilustrador y motion artist">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="422">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dharman | Diseñador gráfico, ilustrador y motion artist">
+  <meta name="twitter:description" content="Portfolio de diseño gráfico, identidad visual, ilustración y motion graphics. Proyectos de branding, diseño editorial, animación y diseño de interfaces.">
+  <meta name="twitter:image" content="https://www.tudominio.com/img/filma_cover.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preload" href="fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <style>:where(img[width][height]){height:auto}</style>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.tudominio.com/#website",
+      "url": "https://www.tudominio.com/",
+      "name": "Dharman",
+      "inLanguage": "es"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tudominio.com/#person",
+      "name": "Dharman",
+      "url": "https://www.tudominio.com/",
+      "jobTitle": "Diseñador gráfico, ilustrador y motion artist",
+      "knowsAbout": [
+        "Diseño gráfico",
+        "Identidad visual",
+        "Branding",
+        "Diseño editorial",
+        "Ilustración",
+        "Motion graphics",
+        "Edición de vídeo",
+        "Diseño de interfaces"
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- SEO:end -->
 </head>
 
 <body class="page home-page">
@@ -43,18 +96,10 @@
     <span class="hm-preloader__label">Portfolio</span>
 
     <!-- Personaje animado en el centro -->
-    <div class="hm-preloader__character">
-        <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
-            <source src="./media/personaje_hello.webm" type="video/webm">
-        </video>
-
-        <img
-            src="./media/animacion_intro.webp"
-            alt=""
-            aria-hidden="true"
-            hidden
-        >
-    </div>
+   <div class="hm-preloader__character">
+    <img src="./media/gatos-love.webp" alt="" aria-hidden="true"
+         width="734" height="850" decoding="async" fetchpriority="high">
+</div>
 
     <span class="hm-preloader__count">
         <span id="preloader-count">0</span>%
@@ -82,7 +127,6 @@
     <main data-barba="container" data-barba-namespace="home">
 
 
-      <!-- NAVBAR (FUERA BARBA → CORRECTO) -->
 <nav class="custom-navbar" id="navbar">
 
   <div class="container-fluid">
@@ -91,13 +135,13 @@
       <span></span>
       <span></span>
     </div>
-    <a href="index.html" class="logo-link">
-      <img src="img/Logo_B.jpg" alt="Logo" class="logo">
+    <a href="index.html" class="logo-link" aria-label="Ir al inicio">
+      <img src="img/Logo_B.jpg" alt="Logotipo de Dharman" class="logo" width="300" height="81">
     </a>
 
     <ul class="nav-links">
       <a href="index.html" class="nav-link">
-        <img src="img/home-hashtag.png" alt="" class="nav-icon">
+        <img src="img/home-hashtag.png" alt="" class="nav-icon" width="24" height="24">
       </a>
       <li><a href="work.html">Proyectos</a></li>
       <li><a href="contact.html">Contacto | BIO</a></li>
@@ -130,7 +174,7 @@
         <source src="./media/personaje_hello.webm" type="video/webm">
       </video>
       <!-- Safari: WebP animado (js/personaje.js lo activa; en los demás navegadores no se descarga) -->
-      <img class="personaje" id="pj-img" data-src="./media/personaje_hello.webp" alt="" hidden>
+      <img class="personaje" id="pj-img" data-src="./media/personaje_hello.webp" alt="" hidden loading="lazy" decoding="async">
       <span class="pj-bubble" aria-hidden="true">Hello</span>
     </div>
 
@@ -292,81 +336,81 @@
 
                 <div class="hm-tool">
                     <img src="img/Photoshop.svg"
-                         alt="" loading="lazy">
+                         alt="" loading="lazy" decoding="async">
                     <span>Photoshop</span>
                 </div>
 
                 <div class="hm-tool">
                     <img src="img/Ilustrator.svg"
-                         alt="" loading="lazy">
+                         alt="" loading="lazy" decoding="async">
                     <span>Illustrator</span>
                 </div>
 
                 <div class="hm-tool">
                     <img src="img/Indesing.svg"
-                         alt="" loading="lazy">
+                         alt="" loading="lazy" decoding="async">
                     <span>InDesign</span>
                 </div>
 
                 <div class="hm-tool">
                     <img src="img/AfterEffects.svg"
-                         alt="" loading="lazy">
+                         alt="" loading="lazy" decoding="async">
                     <span>After Effects</span>
                 </div>
 
                 <div class="hm-tool">
                     <img src="img/Premiere.svg"
-                         alt="" loading="lazy">
+                         alt="" loading="lazy" decoding="async">
                     <span>Premiere Pro</span>
                 </div>
                 <div class="hm-tool">
                     <img src="img/Premiere.svg"
-                         alt="" loading="lazy">
+                         alt="" loading="lazy" decoding="async">
                     <span>Adobe Media Encore</span>
                 </div>
 
                 <div class="hm-tool">
                     <img src="https://cdn.simpleicons.org/figma"
-                         alt="" loading="lazy">
+                         alt="" loading="lazy" decoding="async">
                     <span>Figma</span>
                 </div>
                 <div class="hm-tool">
                       <img src="img/Visual_Studio_Code_1.35_icon.svg"
-                         alt="" loading="lazy">
+                         alt="" loading="lazy" decoding="async">
                     <span>Visual Studio Code</span>
                 </div>
                 <div class="hm-tool">
                       <img src="img/FileZilla_logo.svg"
-                         alt="" loading="lazy">
+                         alt="" loading="lazy" decoding="async">
                     <span>Filezilla</span>
                 </div>
                 <div class="hm-tool">
                     <img src="https://cdn.simpleicons.org/html5"
-                         alt="" loading="lazy">
+                         alt="" loading="lazy" decoding="async">
                     <span>HTML5</span>
                 </div>
 
                 <div class="hm-tool">
                       <img src="img/CSS3_logo.svg"
-                         alt="" loading="lazy">
+                         alt="" loading="lazy" decoding="async">
                     <span>CSS3</span>
                 </div>
 
                 <div class="hm-tool">
                     <img src="https://cdn.simpleicons.org/javascript"
-                         alt="" loading="lazy">
+                         alt="" loading="lazy" decoding="async">
                     <span>JavaScript</span>
                 </div>
 
                 <div class="hm-tool">
                     <img src="https://cdn.simpleicons.org/gsap"
-                         alt="" loading="lazy">
+                         alt="" loading="lazy" decoding="async">
                     <span>GSAP</span>
                 </div>
 
                 <div class="hm-tool">
                     <img src="https://cdn.simpleicons.org/bootstrap"
-                         alt="" loading="lazy">
+                         alt="" loading="lazy" decoding="async">
                     <span>Bootstrap</span>
                 </div>
 
@@ -375,41 +419,41 @@
 
               <div class="hm-tool">
                   <img src="img/chatgpt.svg"
-                      alt="" loading="lazy">
+                      alt="" loading="lazy" decoding="async">
                   <span>ChatGPT</span>
               </div>
               <div class="hm-tool">
                   <img src="img/chatgpt.svg"
-                      alt="" loading="lazy">
+                      alt="" loading="lazy" decoding="async">
                   <span>Sora</span>
               </div>
               <div class="hm-tool">
                   <img src="img/Adobe_Firefly_Logo.svg"
-                      alt="" loading="lazy">
+                      alt="" loading="lazy" decoding="async">
                   <span>Adobe Firefly</span>
               </div>
 
               <div class="hm-tool">
                   <img src="https://cdn.simpleicons.org/claude"
-                      alt="" loading="lazy">
+                      alt="" loading="lazy" decoding="async">
                   <span>Claude</span>
               </div>
 
               <div class="hm-tool">
                     <img src="img/runway-ai-icon.svg"
-                      alt="" loading="lazy">
+                      alt="" loading="lazy" decoding="async">
                   <span>Runway</span>
               </div>
 
               <div class="hm-tool">
                   <img src="https://cdn.simpleicons.org/googlegemini"
-                      alt="" loading="lazy">
+                      alt="" loading="lazy" decoding="async">
                   <span>Gemini</span>
               </div>
 
               <div class="hm-tool">
                   <img src="img/midjourney-seeklogo.svg"
-                      alt="" loading="lazy">
+                      alt="" loading="lazy" decoding="async">
                   <span>Midjourney</span>
               </div>
 
@@ -417,7 +461,7 @@
 
               <div class="hm-tool">
                   <img src="https://cdn.simpleicons.org/githubcopilot"
-                      alt="" loading="lazy">
+                      alt="" loading="lazy" decoding="async">
                   <span>GitHub Copilot</span>
               </div>
 
@@ -461,5 +505,6 @@
   <script src="js/personaje.js"></script>
   <script src="js/home.js"></script>
 
+<script src="js/cookies.js" defer></script>
 </body>
 </html>
