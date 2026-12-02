@@ -125,18 +125,22 @@ html.hm-loading .hm-preloader {
     font-variant-numeric: tabular-nums;
 }
 
+
 /* Personaje animado en el centro */
+/* Personaje animado: zona superior */
 .hm-preloader__character {
     position: absolute;
-    top: 50%;
+    top: 42%;
     left: 50%;
-    width: clamp(150px, 22vw, 280px);
-    aspect-ratio: 1;
+    height: min(58vh, 850px);
+    aspect-ratio: 734 / 850;      /* proporción real del WebP */
+    max-width: 85vw;
     transform: translate(-50%, -50%);
     display: flex;
     align-items: center;
     justify-content: center;
     pointer-events: none;
+    z-index: 2;
 }
 
 .hm-preloader__character video,
@@ -147,20 +151,29 @@ html.hm-loading .hm-preloader {
     object-fit: contain;
 }
 
-/* Ajustes para móvil */
+.hm-preloader__count {
+    position: absolute;
+    right: clamp(1.5rem, 5vw, 4rem);
+    bottom: clamp(1.5rem, 6vh, 4rem);
+    left: auto;
+    transform: none;
+    text-align: right;
+    z-index: 3;
+    line-height: 1;
+}
+
+/* Móvil */
 @media (max-width: 600px) {
     .hm-preloader__character {
-        width: clamp(130px, 42vw, 210px);
+        top: 40%;
+        height: min(52vh, 600px);
+        max-width: 90vw;
     }
 
     .hm-preloader__count {
         font-size: clamp(4rem, 19vw, 8rem);
     }
 }
-
-
-
-
 
 
 
