@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <script src="js/transicion_pagina.js"></script>
+
+  <title>Dharman | Graphic Designer, Illustrator & Motion Artist</title>
+  <meta name="description" content="Portfolio of graphic design, visual identity, illustration and motion graphics. Branding, editorial design, animation and interface design projects.">
+  <!-- Preloader only the first time per session (avoids repeating it when returning home) -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      try {
+        if (!sessionStorage.getItem('hmLoaded')) {
+          d.classList.add('hm-loading');
+          // Safety net: if the JS fails, the page is not left blocked
+          setTimeout(function () { d.classList.remove('hm-loading'); }, 5000);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/Styles.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/personaje.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<!-- SEO:start -->
+  <link rel="canonical" href="https://www.tudominio.com/index - EN.html">
+  <link rel="alternate" hreflang="es" href="https://www.tudominio.com/">
+  <link rel="alternate" hreflang="en" href="https://www.tudominio.com/index - EN.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="author" content="Dharman">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dharman">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Dharman | Graphic Designer, Illustrator & Motion Artist">
+  <meta property="og:description" content="Portfolio of graphic design, visual identity, illustration and motion graphics. Branding, editorial design, animation and interface design projects.">
+  <meta property="og:url" content="https://www.tudominio.com/index - EN.html">
+  <meta property="og:image" content="https://www.tudominio.com/img/filma_cover.png">
+  <meta property="og:image:alt" content="Dharman | Graphic Designer, Illustrator & Motion Artist">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="422">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dharman | Graphic Designer, Illustrator & Motion Artist">
+  <meta name="twitter:description" content="Portfolio of graphic design, visual identity, illustration and motion graphics. Branding, editorial design, animation and interface design projects.">
+  <meta name="twitter:image" content="https://www.tudominio.com/img/filma_cover.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preload" href="fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <style>:where(img[width][height]){height:auto}</style>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.tudominio.com/#website",
+      "url": "https://www.tudominio.com/",
+      "name": "Dharman",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.tudominio.com/#person",
+      "name": "Dharman",
+      "url": "https://www.tudominio.com/",
+      "jobTitle": "Graphic Designer, Illustrator & Motion Artist",
+      "knowsAbout": [
+        "Graphic design",
+        "Visual identity",
+        "Branding",
+        "Editorial design",
+        "Illustration",
+        "Motion graphics",
+        "Video editing",
+        "Interface design"
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- SEO:end -->
+</head>
+
+<body class="page home-page">
+
+  <!-- PRELOADER -->
+  
+<div class="hm-preloader" id="preloader" aria-hidden="true">
+
+    <span class="hm-preloader__label">Portfolio</span>
+
+    <!-- Personaje animado en el centro -->
+   <div class="hm-preloader__character">
+    <img src="./media/gatos-love-4k.webp" alt="" aria-hidden="true"
+         width="734" height="850" decoding="async" fetchpriority="high">
+</div>
+
+    <span class="hm-preloader__count">
+        <span id="preloader-count">0</span>%
+    </span>
+
+</div>
+
+
+  <div data-barba="wrapper">
+
+    <div id="cursor">
+      <div class="cursor-inner">
+        <svg width="16" height="16" viewBox="0 0 24 24">
+          <path d="M9 6l6 6-6 6"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- BARBA CONTENT -->
+    <main data-barba="container" data-barba-namespace="home">
+
+
+<nav class="custom-navbar" id="navbar">
+
+  <div class="container-fluid">
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <a href="index.html" class="logo-link" aria-label="Go to home">
+      <img src="img/Logo_B.jpg" alt="Dharman logo" class="logo" width="300" height="81">
+    </a>
+
+    <ul class="nav-links">
+      <a href="index.html" class="nav-link">
+        <img src="img/home-hashtag.png" alt="" class="nav-icon" width="24" height="24">
+      </a>
+      <li><a href="work.html">Projects</a></li>
+      <li><a href="contact.html">Contact | BIO</a></li>
+    </ul>
+
+    <div class="lang-switch">
+      <a href="index.html">ES</a>
+      <a href="index - EN.html" class="active">EN</a>
+    </div>
+
+  </div>
+
+</nav>
+
+  
+    
+
+      <!-- =========================
+           HERO
+      ========================= -->
+
+<section class="intro-section home-intro hm-hero" id="inicio">
+  
+  <div class="hm-hero__main">
+
+    <!-- Animation on the left -->
+    <div class="personaje-wrap" id="pj-wrap">
+      <!-- Chrome / Edge / Firefox: WebM with transparency (continuous looping greeting, no pause) -->
+      <video class="personaje" id="pj" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="./media/personaje_hello.webm" type="video/webm">
+      </video>
+      <!-- Safari: animated WebP (js/personaje.js enables it; other browsers do not download it) -->
+      <img class="personaje" id="pj-img" data-src="./media/personaje_hello.webp" alt="" hidden loading="lazy" decoding="async">
+      <span class="pj-bubble" aria-hidden="true">Hello</span>
+    </div>
+
+    <!-- Hero content on the right -->
+    <div class="hm-hero__text">
+
+    
+
+      <h1 class="hm-title animate-intro">
+        <span class="hm-line">
+          <span class="hm-line__in">Graphic design,</span>
+          <span class="hm-chip hm-chip--design" aria-hidden="true">
+            <i class="hm-shape"></i>
+          </span>
+          <span class="hm-line__in">visual identity</span>
+        </span>
+
+        <span class="hm-line">
+          <span class="hm-chip hm-chip--illustration" aria-hidden="true">
+            <svg viewBox="0 0 100 40" preserveAspectRatio="xMidYMid meet">
+              <path pathLength="1" d="M6 28 C 18 0, 30 0, 40 20 S 62 40, 74 14 S 90 8, 94 20"/>
+            </svg>
+          </span>
+          <span class="hm-line__in"> art direction</span>
+          <span class="hm-chip hm-chip--motion" aria-hidden="true">
+            <i class="hm-ball"></i>
+          </span>
+        </span>
+
+        <span class="hm-line">
+          <span class="hm-line__in"> &amp; motion graphics.</span>
+        </span>
+      </h1>
+    
+      <div class="hm-hero__foot">
+       
+        <a href="work.html" class="hm-cta animate-cta">
+          <span>Projects</span>
+          <span class="hm-cta__icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </span>
+        </a>
+        
+      </div>
+
+    </div>
+  </div>
+
+    <p class="hm-badge">
+        <span class="hm-badge__dot" aria-hidden="true"></span>
+        Available for new projects
+    </p>
+
+</section>
+
+      <!-- =========================
+           MARQUEE
+      ========================= -->
+      <div class="hm-marquee" aria-hidden="true">
+        <div class="hm-marquee__track">
+          <div class="hm-marquee__group">
+            <span>Got an idea?</span><i>✦</i><span>Let's make it look good and move</span><i>✦</i><span>Let's talk</span><i>✦</i>
+          </div>
+          <div class="hm-marquee__group">
+            <span>Got an idea?</span><i>✦</i><span>Let's make it look good and move</span><i>✦</i><span>Let's talk</span><i>✦</i>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================
+           SERVICES
+      ========================= -->
+      <section class="hm-section hm-services-section" id="servicios">
+        <div class="hm-head">
+          <h2 class="hm-h2">What I can do for your project</h2>
+        </div>
+
+        <ul class="hm-services">
+          <li>
+            <a href="work.html#brand" class="hm-service">
+              <h3>Graphic &amp; Brand Design</h3>
+              <p>Visual identities, logos and graphic systems that build recognizable, consistent brands at every touchpoint.</p>
+              <span class="hm-service__arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="work.html#editorial" class="hm-service">
+              <h3>Editorial Design</h3>
+              <p>Design and layout of publications, books and printed materials, with careful attention to typography, visual rhythm and every detail of the page.</p>
+              <span class="hm-service__arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="work.html#illustration" class="hm-service">
+              <h3>Illustration</h3>
+              <p>Original characters, scenes and illustrations that turn ideas into images with their own style, from editorial projects to brand visual universes.</p>
+              <span class="hm-service__arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="work.html#motion" class="hm-service">
+              <h3>Motion graphics</h3>
+              <p>Graphic animation and audiovisual pieces that combine design, rhythm and storytelling to communicate ideas and bring brands to life.</p>
+              <span class="hm-service__arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="work.html#visual-ui" class="hm-service">
+              <h3>Visual | UI</h3>
+              <p>Visual design of interfaces and digital elements, with special attention to composition, visual hierarchy, typography and aesthetic consistency.</p>
+              <span class="hm-service__arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="work.html#edicion-video" class="hm-service">
+              <h3>Video Editing</h3>
+              <p>Editing and post-production of videos for campaigns, presentations and digital content, with care for pacing, continuity and final finish.</p>
+              <span class="hm-service__arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+
+<!-- =========================
+     TOOLS
+========================= -->
+<section class="hm-section hm-tools-section" id="herramientas">
+
+    <div class="hm-tools__head">
+        <h2 class="hm-tools__title">Software &amp; Tools</h2>
+    </div>
+
+    <div class="hm-tools__viewport" id="tools-carousel"
+         tabindex="0"
+         role="region"
+         aria-label="Design and development tools carousel">
+
+        <div class="hm-tools__track">
+
+            <!-- Original group -->
+            <div class="hm-tools__group">
+
+                <div class="hm-tool">
+                    <img src="img/Photoshop.svg"
+                         alt="" loading="lazy" decoding="async">
+                    <span>Photoshop</span>
+                </div>
+
+                <div class="hm-tool">
+                    <img src="img/Ilustrator.svg"
+                         alt="" loading="lazy" decoding="async">
+                    <span>Illustrator</span>
+                </div>
+
+                <div class="hm-tool">
+                    <img src="img/Indesing.svg"
+                         alt="" loading="lazy" decoding="async">
+                    <span>InDesign</span>
+                </div>
+
+                <div class="hm-tool">
+                    <img src="img/AfterEffects.svg"
+                         alt="" loading="lazy" decoding="async">
+                    <span>After Effects</span>
+                </div>
+
+                <div class="hm-tool">
+                    <img src="img/Premiere.svg"
+                         alt="" loading="lazy" decoding="async">
+                    <span>Premiere Pro</span>
+                </div>
+                <div class="hm-tool">
+                    <img src="img/Premiere.svg"
+                         alt="" loading="lazy" decoding="async">
+                    <span>Adobe Media Encore</span>
+                </div>
+
+                <div class="hm-tool">
+                    <img src="https://cdn.simpleicons.org/figma"
+                         alt="" loading="lazy" decoding="async">
+                    <span>Figma</span>
+                </div>
+                <div class="hm-tool">
+                      <img src="img/Visual_Studio_Code_1.35_icon.svg"
+                         alt="" loading="lazy" decoding="async">
+                    <span>Visual Studio Code</span>
+                </div>
+                <div class="hm-tool">
+                      <img src="img/FileZilla_logo.svg"
+                         alt="" loading="lazy" decoding="async">
+                    <span>Filezilla</span>
+                </div>
+                <div class="hm-tool">
+                    <img src="https://cdn.simpleicons.org/html5"
+                         alt="" loading="lazy" decoding="async">
+                    <span>HTML5</span>
+                </div>
+
+                <div class="hm-tool">
+                      <img src="img/CSS3_logo.svg"
+                         alt="" loading="lazy" decoding="async">
+                    <span>CSS3</span>
+                </div>
+
+                <div class="hm-tool">
+                    <img src="https://cdn.simpleicons.org/javascript"
+                         alt="" loading="lazy" decoding="async">
+                    <span>JavaScript</span>
+                </div>
+
+                <div class="hm-tool">
+                    <img src="https://cdn.simpleicons.org/gsap"
+                         alt="" loading="lazy" decoding="async">
+                    <span>GSAP</span>
+                </div>
+
+                <div class="hm-tool">
+                    <img src="https://cdn.simpleicons.org/bootstrap"
+                         alt="" loading="lazy" decoding="async">
+                    <span>Bootstrap</span>
+                </div>
+
+                
+              <!-- AI TOOLS -->
+
+              <div class="hm-tool">
+                  <img src="img/chatgpt.svg"
+                      alt="" loading="lazy" decoding="async">
+                  <span>ChatGPT</span>
+              </div>
+              <div class="hm-tool">
+                  <img src="img/chatgpt.svg"
+                      alt="" loading="lazy" decoding="async">
+                  <span>Sora</span>
+              </div>
+              <div class="hm-tool">
+                  <img src="img/Adobe_Firefly_Logo.svg"
+                      alt="" loading="lazy" decoding="async">
+                  <span>Adobe Firefly</span>
+              </div>
+
+              <div class="hm-tool">
+                  <img src="https://cdn.simpleicons.org/claude"
+                      alt="" loading="lazy" decoding="async">
+                  <span>Claude</span>
+              </div>
+
+              <div class="hm-tool">
+                    <img src="img/runway-ai-icon.svg"
+                      alt="" loading="lazy" decoding="async">
+                  <span>Runway</span>
+              </div>
+
+              <div class="hm-tool">
+                  <img src="https://cdn.simpleicons.org/googlegemini"
+                      alt="" loading="lazy" decoding="async">
+                  <span>Gemini</span>
+              </div>
+
+              <div class="hm-tool">
+                  <img src="img/midjourney-seeklogo.svg"
+                      alt="" loading="lazy" decoding="async">
+                  <span>Midjourney</span>
+              </div>
+
+              
+
+              <div class="hm-tool">
+                  <img src="https://cdn.simpleicons.org/githubcopilot"
+                      alt="" loading="lazy" decoding="async">
+                  <span>GitHub Copilot</span>
+              </div>
+
+
+            </div>
+            <!-- The second group is generated with JavaScript -->
+
+        </div>
+    </div>
+
+</section>
+
+
+
+      <!-- =========================
+           CONTACT / FOOTER
+      ========================= -->
+      <footer class="hm-footer" id="contacto">
+        
+
+        <div class="hm-footer__bar">
+          <nav class="hm-footer__links" aria-label="Footer">
+            <a href="work.html">Projects</a>
+            <a href="contact.html">Contact | BIO</a>
+          </nav>
+          <span class="hm-footer__copy">© 2026 All rights reserved</span>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+
+
+
+  <!-- SCRIPTS -->
+  <script src="js/navbar.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/despegable_home.js"></script>
+  <script src="js/personaje.js"></script>
+  <script src="js/home.js"></script>
+
+<script src="js/cookies.js" defer></script>
+</body>
+</html>
