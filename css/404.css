@@ -1,0 +1,199 @@
+/* =========================================================
+   PÁGINA 404 — fondo negro, mensaje centrado
+   Se carga después de Styles.css y home.css.
+   Solo afecta a body.error-page.
+   Arriba queda un hueco (.e404__anim) para una animación WebM.
+========================================================= */
+
+body.error-page {
+    --e-bg:    #111;
+    --e-fg:    #fff;
+    --e-soft:  rgba(255, 255, 255, 0.68);
+    --e-line:  rgba(255, 255, 255, 0.22);
+    --e-display: 'Bricolage Grotesque', 'Space Grotesk', system-ui, sans-serif;
+    --e-body:    'Inter', system-ui, sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow-x: hidden;
+    background: var(--e-bg);
+    color: var(--e-fg);
+    font-family: var(--e-body);
+}
+
+body.error-page :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* El cursor personalizado es negro: aquí se invierte para verse sobre el fondo oscuro */
+body.error-page #cursor { background: #fff; }
+body.error-page #cursor.hover { background: #fff; }
+body.error-page #cursor .cursor-inner svg path { stroke: #111; }
+
+body.error-page .hm-footer { margin-top: auto; border-top-color: var(--e-line); }
+
+
+/* =========================
+   CONTENIDO CENTRADO
+========================= */
+.e404 {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: clamp(104px, 13vw, 150px) clamp(20px, 5vw, 48px) clamp(40px, 6vw, 80px);
+    box-sizing: border-box;
+}
+
+/* ---------- Hueco para la animación WebM ---------- */
+.e404__anim {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(200px, 34vw, 420px);
+    aspect-ratio: 1 / 1;              /* cámbialo si tu animación no es cuadrada, p. ej. 16 / 9 */
+    margin: 0 0 clamp(8px, 2vw, 24px);
+}
+
+.e404__anim video,
+.e404__anim img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: transparent;
+    border: 0;
+    pointer-events: none;
+    user-select: none;
+}
+.e404__anim img[hidden] { display: none; }
+
+/* Mientras no haya vídeo, se ve el recuadro de reserva */
+.e404__anim::before {
+    content: attr(data-placeholder);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    box-sizing: border-box;
+    border: 1px dashed var(--e-line);
+    border-radius: clamp(12px, 1.5vw, 20px);
+    font: 400 0.85rem/1.5 var(--e-body);
+    color: var(--e-soft);
+}
+.e404__anim.has-video::before { display: none; }
+
+
+/* ---------- Texto ---------- */
+.e404__code {
+    margin: 0;
+    font-family: var(--e-display);
+    font-weight: 500;
+    font-size: clamp(4.5rem, 14vw, 11rem);
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    color: var(--e-fg);
+}
+
+.e404__title {
+    margin: clamp(14px, 2vw, 24px) 0 0.45em;
+    max-width: 24ch;
+    font-family: var(--e-display);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 3vw, 2.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    color: var(--e-fg);
+}
+
+.e404__lead {
+    margin: 0 0 clamp(24px, 3vw, 38px);
+    max-width: 48ch;
+    font-family: var(--e-body);
+    font-size: clamp(1rem, 1.1vw, 1.125rem);
+    line-height: 1.7;
+    color: var(--e-soft);
+}
+
+.e404__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px 16px;
+}
+
+/* Botón principal (.hm-cta de la home) invertido: blanco sobre negro */
+body.error-page .hm-cta {
+    background: #fff;
+    color: #111;
+}
+body.error-page .hm-cta:hover,
+body.error-page .hm-cta:focus-visible {
+    background: #e9e9e9;
+    color: #111;
+}
+body.error-page .hm-cta__icon {
+    background: #111;
+    color: #fff;
+}
+
+.e404__ghost {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.95em 1.5em;
+    border: 1px solid var(--e-line);
+    border-radius: 999px;
+    font: 500 1rem/1 var(--e-body);
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.e404__ghost:hover,
+.e404__ghost:focus-visible {
+    background: #fff;
+    border-color: #fff;
+    color: #111;
+}
+
+/* Dirección que no existe (solo en el servidor) */
+.e404__path {
+    margin: clamp(22px, 3vw, 34px) 0 0;
+    max-width: 52ch;
+    font: 400 0.9rem/1.5 var(--e-body);
+    color: var(--e-soft);
+    overflow-wrap: anywhere;
+}
+.e404__path code { font: inherit; font-weight: 500; color: #fff; }
+.e404__path[hidden] { display: none; }
+
+
+/* ---------- Entrada: una sola secuencia al cargar ---------- */
+.e404 > * {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: e404-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(0.1s + var(--i, 0) * 0.08s);
+}
+.e404 > :nth-child(1) { --i: 0; }
+.e404 > :nth-child(2) { --i: 1; }
+.e404 > :nth-child(3) { --i: 2; }
+.e404 > :nth-child(4) { --i: 3; }
+.e404 > :nth-child(5) { --i: 4; }
+.e404 > :nth-child(6) { --i: 5; }
+
+@keyframes e404-in { to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .e404 > * { opacity: 1; transform: none; animation: none; }
+    .e404__ghost { transition: none; }
+}

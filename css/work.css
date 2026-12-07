@@ -13,7 +13,7 @@
     padding: clamp(90px, 10vw, 130px) var(--wk-pad) clamp(56px, 8vw, 110px);
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
     column-gap: clamp(16px, 2vw, 28px);
-    row-gap: clamp(36px, 5vw, 64px);
+    row-gap: clamp(15px, 5vw, 24px);
 }
 
 
@@ -21,9 +21,9 @@
 
 .contact-projects.work-grid .project-filters {
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
     margin: 0;
-    padding: clamp(12px, 2vw, 28px) 0 0;
+    padding: clamp(0px, 2vw, 0px) 0 0;
 }
 
 .contact-projects.work-grid .filter-btn {
@@ -60,6 +60,22 @@
     aspect-ratio: 4 / 3;
     border-radius: clamp(10px, 1.2vw, 18px);
     background: var(--wk-mist);
+}
+
+/* IMG + VIDEO */
+
+.contact-projects .contact-project-image img,
+.contact-projects .contact-project-image video {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition:
+        transform 0.8s cubic-bezier(0.19, 1, 0.22, 1),
+        opacity 0.6s ease;
 }
 
 .work-meta {
@@ -115,8 +131,129 @@
     border-radius: 12px;
 }
 
+
+
+
+/* =========================
+   PROYECTOS
+========================= */
+
+
+/* Imagen */
+
+.contact-projects .contact-project-image {
+    position: relative;
+    border-radius: 5px;
+    width: 100%;
+    aspect-ratio: 16/ 9;
+    overflow: hidden;
+    background: #fff;
+}
+
+
+
+
+
+/* =========================
+   PROJECTS FOCUS MINI
+========================= */
+
+.projects-focus.mini {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    width: 100%;
+}
+
+.projects-focus.mini .projects-item {
+    cursor: pointer;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.projects-focus.mini .projects-image img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.projects-focus.mini .projects-overlay {
+    padding: 10px;
+    font-size: 12px;
+}
+
+.projects-focus.mini .projects-item:hover
+.projects-image img {
+    transform: scale(1.08);
+}
+
+.projects-focus.mini:hover .projects-item {
+    opacity: 0.3;
+    filter: blur(1px);
+}
+
+.projects-focus.mini .projects-item:hover {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1.03);
+    z-index: 2;
+}
+
+
+/* Oscurecer imagen + nombre del proyecto al pasar el ratón */
+
+.contact-projects.work-grid .contact-project-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(20, 22, 26, 0.55);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.work-title {
+    position: absolute;
+    left: clamp(16px, 2vw, 24px);
+    right: 70px;
+    bottom: clamp(14px, 2vw, 22px);
+    z-index: 2;
+    font: 500 clamp(1.2rem, 2vw, 1.6rem)/1.15 var(--wk-display);
+    letter-spacing: -0.02em;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    pointer-events: none;
+}
+
+.contact-projects.work-grid .contact-project-item:hover .contact-project-image::after,
+.contact-projects.work-grid .contact-project-item:focus-visible .contact-project-image::after {
+    opacity: 1;
+}
+
+.contact-projects.work-grid .contact-project-item:hover .work-title,
+.contact-projects.work-grid .contact-project-item:focus-visible .work-title {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* En táctil no hay hover: nombre siempre visible con degradado suave */
+@media (hover: none) {
+    .contact-projects.work-grid .contact-project-image::after {
+        opacity: 1;
+        background: linear-gradient(to top, rgba(20, 22, 26, 0.6), transparent 55%);
+    }
+    .work-title { opacity: 1; transform: none; }
+}
+
+
 @media (prefers-reduced-motion: reduce) {
     .work-go,
+    .work-title,
+    .contact-projects.work-grid .contact-project-image::after,
     .contact-projects.work-grid .filter-btn {
         transition: none;
     }

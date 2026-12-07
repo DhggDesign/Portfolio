@@ -41,44 +41,40 @@
    CABECERA
 ========================= */
 .case-hero {
-    padding-bottom: clamp(48px, 7vw, 104px);
+    padding-bottom: clamp(18px, 3vw, 104px);
 }
 
 .case-title {
     font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(1.4rem, 6.5vw, 7rem);
+    font-weight: 600;
+    font-size: clamp(1.2rem, 4.5vw, 5rem);
     line-height: .92;
     letter-spacing: -.045em;
-    margin: 0 0 clamp(36px, 5.5vw, 80px);
+    margin: 0 0 clamp(10px, 3.5vw, 70px);
     overflow-wrap: anywhere;
 }
 
 .case-intro {
     display: grid;
-    grid-template-columns: minmax(150px, 1fr) 3.2fr;
-    gap: 24px clamp(24px, 5vw, 88px);
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 24px;
     align-items: start;
     border-top: 1px solid var(--c-line);
-    padding-top: 28px;
+    padding-top: 3vw;
+    box-sizing: border-box;
 }
 
-.case-tag {
-    margin: 0;
-    font: 600 12px/1.4 var(--body);
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--c-muted);
-}
 
 .case-intro__text {
-    max-width: 780px;
+    width: 100%;
+    max-width: none;
 }
 
 .case-lead {
     font-family: var(--display);
     font-weight: 500;
-    font-size: clamp(1.35rem, 2.5vw, 2.15rem);
+    font-size: clamp(1.35rem, 1.8vw, 1.30rem);
     line-height: 1.25;
     letter-spacing: -.02em;
     color: var(--c-ink);
@@ -162,6 +158,10 @@
     gap: clamp(12px, 1.6vw, 24px);
     align-items: start;
     padding-block: clamp(8px, 2vw, 24px) 0;
+}
+.case-gallery > p {
+    grid-column: 1 / -1;
+    margin: 0;
 }
 
 .case-label {
@@ -324,3 +324,318 @@
     .case-fig:hover img,
     .case-fig:hover video { transform: none; }
 }
+
+
+
+
+
+
+
+
+/* ==============================
+   MANUAL / FLIPBOOK
+============================== */
+
+.manual-section {
+    width: 100%;
+    padding: clamp(70px, 10vw, 130px) 0;
+    overflow: clip;
+}
+
+.manual-header {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.manual-eyebrow {
+    display: block;
+    font-size: 11px;
+    letter-spacing: .18em;
+    color: #888;
+    margin-bottom: 18px;
+}
+
+.manual-header h2 {
+    font-family: inherit;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 500;
+    margin: 0 0 15px;
+}
+
+.manual-header p {
+    font-size: 14px;
+    color: #888;
+    margin: 0;
+}
+
+/* BOOK */
+
+.flipbook-wrapper {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.flipbook-stage {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+#manual-book {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 3px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+    box-sizing: content-box;
+}
+
+/* SOMBRAS Y ACABADO */
+
+#manual-book .stf__parent {
+    margin: 0 auto;
+}
+
+#manual-book .stf__item {
+    background: #fff;
+}
+
+#manual-book canvas {
+    display: block;
+}
+
+/* CONTROLES */
+
+.flipbook-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin-top: 35px;
+}
+
+.flipbook-controls button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    font-size: 19px;
+    cursor: pointer;
+    transition: background .3s ease,
+                color .3s ease,
+                border-color .3s ease;
+}
+
+.flipbook-controls button:hover {
+    background: #fff;
+    color: #080808;
+    border-color: #fff;
+}
+
+.flipbook-controls button:disabled {
+    opacity: .25;
+    cursor: default;
+}
+
+#manual-counter {
+    min-width: 100px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: #999;
+    font-variant-numeric: tabular-nums;
+}
+
+.manual-loading,
+.manual-error {
+    text-align: center;
+    font-size: 12px;
+    color: #888;
+    margin-top: 20px;
+}
+
+.manual-error {
+    color: #e08080;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .manual-section {
+        padding: 65px 0;
+    }
+
+    .manual-header {
+        margin-bottom: 35px;
+    }
+
+    .flipbook-wrapper {
+        padding: 0 10px;
+    }
+
+    .flipbook-controls {
+        margin-top: 25px;
+        gap: 25px;
+    }
+
+    .flipbook-controls button {
+        width: 38px;
+        height: 38px;
+    }
+
+}
+
+
+/* ==============================
+   MANUAL: LIBRO (izquierda) + COMENTARIOS (derecha)
+   Los gestiona js/flipbook.js. Los colores heredan del tema de la página.
+============================== */
+
+.manual-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(280px, 28vw, 400px);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: start;
+    width: 100%;
+    max-width: var(--max, 1440px);
+    margin-inline: auto;
+    padding-inline: var(--gutter, clamp(20px, 5vw, 72px));
+    box-sizing: border-box;
+}
+
+.manual-layout .flipbook-wrapper {
+    max-width: none;
+    margin: 0;
+    min-width: 0;
+}
+
+/* Comentarios: columna derecha, bajan con el scroll normal de la página */
+.manual-notes {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(22px, 3vw, 34px);
+    box-sizing: border-box;
+}
+
+/* El libro se queda a la vista mientras se leen los comentarios (si la pantalla es lo bastante alta) */
+@media (min-width: 1001px) and (min-height: 760px) {
+    .manual-layout .flipbook-wrapper {
+        position: sticky;
+        top: clamp(88px, 12vh, 128px);
+    }
+}
+
+.manual-note {
+    padding-top: 18px;
+    border-top: 1px solid rgba(128, 128, 128, .35);
+    animation: manualNoteIn .6s cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.manual-note[hidden] {
+    display: none;
+}
+
+.manual-note__page {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    opacity: .6;
+}
+
+.manual-note__page:empty {
+    display: none;
+}
+
+.manual-note h3 {
+    font-family: inherit;
+    font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+    font-weight: 500;
+    line-height: 1.25;
+    margin: 0 0 .7em;
+}
+
+.manual-note p,
+.manual-note li {
+    font-size: clamp(.98rem, 1.05vw, 1.06rem);
+    line-height: 1.75;
+    opacity: .82;
+    margin: 0 0 1em;
+}
+
+.manual-note > :last-child {
+    margin-bottom: 0;
+}
+
+/* Páginas sin comentario: la columna no queda vacía de golpe */
+.manual-notes__empty {
+    display: none;
+    margin: 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(128, 128, 128, .35);
+    font-size: .95rem;
+    opacity: .55;
+}
+
+.manual-notes.is-empty .manual-notes__empty {
+    display: block;
+}
+
+@keyframes manualNoteIn {
+    from { opacity: 0; transform: translateY(12px); }
+}
+
+/* Tablet y móvil: el libro arriba y los comentarios debajo */
+@media (max-width: 1000px) {
+    .manual-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 36px;
+        padding-inline: 16px;
+    }
+
+    .manual-notes {
+        max-width: 62ch;
+        width: 100%;
+        margin-inline: auto;
+    }
+
+    .manual-notes.is-empty {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .manual-note {
+        animation: none;
+    }
+}
+
+
+:where(img[width][height]){height:auto}
+
+    /* Ficha del proyecto: hereda el ancho y el margen lateral de ".case > *" (project.css) */
+    .case-meta{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.5rem 2rem;margin-top:clamp(40px,6vw,88px);margin-bottom:0;padding-block:clamp(28px,3.5vw,44px) 0}
+    .case-meta::before{content:"";position:absolute;top:0;left:var(--gutter);right:var(--gutter);height:1px;background:var(--c-line)}
+    .case-meta div{min-width:0}
+    .case-meta dt{margin:0 0 .5rem;font:600 12px/1.4 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--c-muted)}
+    .case-meta dd{margin:0;font-family:var(--body);font-size:clamp(1rem,1.15vw,1.125rem);line-height:1.6;color:var(--c-text)}
+    @media (max-width:1000px){.case-meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:600px){.case-meta{grid-template-columns:1fr}}
+
+    /* Listas: mismo tamaño, interlineado y color que el párrafo de su bloque */
+    .case-about__text ul{margin:0 0 1.2em;padding-left:1.2em}
+    .case-about__text ul:last-child{margin-bottom:0}
+    .case-about__text li{font-family:var(--body);font-size:clamp(1.05rem,1.3vw,1.25rem);line-height:1.75;color:var(--c-text);margin:0 0 .4em}
+    .manual-note ul{margin:0 0 1em;padding-left:1.2em}
+    .manual-note li{margin:0 0 .35em}   /* tamaño, interlineado y opacidad ya vienen de ".manual-note p, .manual-note li" */
+
+    .manual-hint{max-width:62ch;margin:.6rem auto 0}
+    .manual-noscript{padding:1rem 0;opacity:.8}

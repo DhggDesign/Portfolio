@@ -1,0 +1,50 @@
+/* =========================================================
+   TEXTO <p> UNIFICADO
+   Una sola definición para los párrafos de cuerpo en todas las páginas.
+   Se carga la última en cada página, así que manda sobre Styles.css,
+   home.css, project.css y contact.css.
+
+   Para cambiar el texto de TODA la web, edita solo estas 4 variables.
+========================================================= */
+:root {
+    --p-font:  'Inter', system-ui, sans-serif;
+    --p-size:  clamp(1rem, 1.1vw, 1.125rem);   /* 16px → 18px */
+    --p-lh:    1.7;
+    --p-color: #33363b;
+}
+
+/* Párrafos de cuerpo: tipografía, tamaño e interlineado */
+p:not([class]):not(.case-lead),
+.case-intro__text p:not(.case-lead),
+.case-about__text p,
+.ct-bio,
+.contact-bio,
+.hm-service p {
+    font-family: var(--p-font);
+    font-size: var(--p-size);
+    font-weight: 400;
+    line-height: var(--p-lh);
+    letter-spacing: 0;
+}
+
+/* Color de los párrafos de cuerpo (solo dentro del contenido; el pie de página conserva el suyo) */
+main p:not([class]):not(.case-lead),
+.case-intro__text p:not(.case-lead),
+.case-about__text p,
+.ct-bio,
+.contact-bio {
+    color: var(--p-color);
+    opacity: 1;
+}
+
+/* Tarjetas de servicio de la home: heredan el color y conservan su efecto al pasar el ratón */
+main a.hm-service p:not(.case-lead) { color: inherit; opacity: .7; }
+main a.hm-service:hover p:not(.case-lead),
+main a.hm-service:focus-visible p:not(.case-lead) { opacity: .85; }
+
+/* El texto del pie de página mantiene su tamaño compacto de siempre */
+.footer .footer-col p:not(.case-lead),
+.footer-col p:not(.case-lead) {
+    font-size: 16px;
+    line-height: 1.6;
+}
