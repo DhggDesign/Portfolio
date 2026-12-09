@@ -1,9 +1,8 @@
 /* =========================================================
    ZOOM de imágenes en páginas de proyecto
-   - Clic en cualquier imagen de ".case figure" → visor ampliado
-   - Clic / doble toque en la imagen: acerca y aleja
-   - Rueda del ratón o pellizco: zoom libre · Arrastrar: mover
-   - Flechas ← → o deslizar: siguiente / anterior · Esc: cerrar
+   - Clic en cualquier imagen de ".case figure" → galería (visor)
+   - Dentro de la galería NO hay segundo zoom: la imagen se ve ajustada
+   - Flechas ← → o deslizar: siguiente / anterior · Esc o clic fuera: cerrar
    Funciona con Barba (usa delegación de eventos, se carga una vez).
    Opcional: <img data-full="img/grande.png"> para usar una versión
    en mayor resolución dentro del visor.
@@ -14,9 +13,6 @@
     window.__pjZoomLoaded = true;
 
     var SEL = '.case figure img';
-    var MAXZ = 4;          // zoom máximo (se ajusta a la resolución real de cada imagen)
-    var CLICKZ = 2.5;      // zoom al hacer clic
-    var maxZ = MAXZ;
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var DUR = reduce ? 0 : 550;
     var EASE = 'cubic-bezier(.16,1,.3,1)';
@@ -25,7 +21,7 @@
     var items = [], index = 0, isOpen = false, thumb = null, busy = false, closeTimer = 0;
     var base = { x: 0, y: 0, w: 0, h: 0 };
     var z = { s: 1, x: 0, y: 0 };
-    var pointers = {}, drag = null, pinch = null, hoverTarget = null;
+    var drag = null, hoverTarget = null;
 
     var ICON = {
         close: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -64,11 +60,7 @@
         box.addEventListener('pointermove', onMove);
         box.addEventListener('pointerup', onUp);
         box.addEventListener('pointercancel', onUp);
-        box.addEventListener('wheel', function (e) {
-            e.preventDefault();
-            var f = Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015));
-            zoomAt(e.clientX, e.clientY, z.s * f, false);
-        }, { passive: false });
+        box.addEventListener('wheel', function (e) { e.preventDefault(); }, { passive: false });
     }
 
     /* ---------- Geometría ---------- */
@@ -80,42 +72,15 @@
         var k = Math.min(maxW / nw, maxH / nh);
         var w = nw * k, h = nh * k;
         base = { x: (vw - w) / 2, y: (vh - h) / 2, w: w, h: h };
-        maxZ = Math.max(2, Math.min(5, (nw / w) * 2));          // hasta ~2x el tamaño real: sin pasarse de borroso
         img.style.width = w + 'px';
         img.style.height = h + 'px';
         img.style.left = base.x + 'px';
         img.style.top = base.y + 'px';
     }
 
-    function clamp() {
-        var vw = window.innerWidth, vh = window.innerHeight;
-        var W = base.w * z.s, H = base.h * z.s;
-        var L = base.x + z.x, T = base.y + z.y;
-        L = W <= vw ? (vw - W) / 2 : Math.min(0, Math.max(vw - W, L));
-        T = H <= vh ? (vh - H) / 2 : Math.min(0, Math.max(vh - H, T));
-        z.x = L - base.x;
-        z.y = T - base.y;
-    }
-
     function apply(smooth) {
         img.style.transition = smooth ? 'transform .4s ' + EASE : 'none';
         img.style.transform = 'translate3d(' + z.x + 'px,' + z.y + 'px,0) scale(' + z.s + ')';
-    }
-
-    function zoomAt(px, py, s2, smooth) {
-        s2 = Math.max(1, Math.min(maxZ, s2));
-        var ux = (px - (base.x + z.x)) / z.s;
-        var uy = (py - (base.y + z.y)) / z.s;
-        z.s = s2;
-        z.x = px - ux * s2 - base.x;
-        z.y = py - uy * s2 - base.y;
-        clamp();
-        apply(smooth && !reduce);
-        refreshCursor();
-    }
-
-    function toggle(px, py) {
-        zoomAt(px, py, z.s > 1.01 ? 1 : Math.min(CLICKZ, maxZ), true);
     }
 
     function natural(t) {
@@ -172,7 +137,7 @@
     function close(instant) {
         if (!isOpen) return;
         isOpen = false;
-        pointers = {}; drag = null; pinch = null;
+        drag = null;
         var t = thumb;
 
         if (t && !instant) {
@@ -238,58 +203,26 @@
         setTimeout(show, 1500);   // red de seguridad
     }
 
-    /* ---------- Gestos: clic, arrastre, pellizco, deslizar ---------- */
-    function dist(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
-
+    /* ---------- Gestos: clic en el fondo para cerrar, deslizar para navegar ---------- */
     function onDown(e) {
         if (!isOpen || e.target.closest('.pj-zoom__btn')) return;
-        pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
         try { box.setPointerCapture(e.pointerId); } catch (err) {}
-        var ids = Object.keys(pointers);
-        if (ids.length === 2) {
-            pinch = { d0: dist(pointers[ids[0]], pointers[ids[1]]) || 1, s0: z.s };
-            drag = null;
-        } else if (ids.length === 1) {
-            drag = { sx: e.clientX, sy: e.clientY, ox: z.x, oy: z.y, moved: false, onImg: e.target === img };
-        }
+        drag = { sx: e.clientX, sy: e.clientY, moved: false, onImg: e.target === img };
     }
 
     function onMove(e) {
-        if (!isOpen) return;
-        if (pointers[e.pointerId]) { pointers[e.pointerId].x = e.clientX; pointers[e.pointerId].y = e.clientY; }
-        var ids = Object.keys(pointers);
-        if (pinch && ids.length >= 2) {
-            var a = pointers[ids[0]], b = pointers[ids[1]];
-            zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, pinch.s0 * dist(a, b) / pinch.d0, false);
-            return;
-        }
-        if (drag) {
-            var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
-            if (!drag.moved && Math.hypot(dx, dy) > 6) drag.moved = true;
-            if (drag.moved && z.s > 1.01) {
-                z.x = drag.ox + dx;
-                z.y = drag.oy + dy;
-                clamp();
-                apply(false);
-            }
-        }
+        if (!isOpen || !drag) return;
+        if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 6) drag.moved = true;
     }
 
     function onUp(e) {
-        if (!isOpen) return;
-        delete pointers[e.pointerId];
-        if (pinch) {
-            if (Object.keys(pointers).length < 2) { pinch = null; drag = null; if (z.s < 1.01) zoomAt(window.innerWidth / 2, window.innerHeight / 2, 1, true); }
-            return;
-        }
-        if (!drag) return;
+        if (!isOpen || !drag) return;
         var d = drag; drag = null;
         if (e.type === 'pointercancel') return;
         if (!d.moved) {
             if (e.target.closest('.pj-zoom__btn')) return;
-            if (d.onImg) toggle(e.clientX, e.clientY);   // clic sobre la imagen: acerca / aleja
-            else close();                                // clic en el fondo: cierra
-        } else if (z.s <= 1.01) {
+            if (!d.onImg) close();                       // clic en el fondo: cierra (sobre la imagen no hace nada)
+        } else {
             var dx = e.clientX - d.sx, dy = e.clientY - d.sy;
             if (Math.abs(dx) > 60 && Math.abs(dy) < 70) go(dx < 0 ? 1 : -1);   // deslizar
         }
@@ -308,7 +241,6 @@
         if (!t || !t.closest) { setCursorMode(''); return; }
         if (isOpen) {
             if (t.closest('.pj-zoom__btn')) setCursorMode('btn');
-            else if (t === img) setCursorMode(z.s > 1.01 ? 'out' : 'in');
             else setCursorMode('');
         } else {
             setCursorMode(t.closest(SEL) ? 'in' : '');
@@ -331,8 +263,6 @@
             if (e.key === 'Escape') { e.preventDefault(); close(); }
             else if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
             else if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-            else if (e.key === '+' || e.key === '=') zoomAt(window.innerWidth / 2, window.innerHeight / 2, z.s * 1.4, true);
-            else if (e.key === '-') zoomAt(window.innerWidth / 2, window.innerHeight / 2, z.s / 1.4, true);
             else if (e.key === 'Tab') {                 // el foco se queda dentro del visor
                 var f = [btnClose, btnPrev, btnNext].filter(function (b) { return b.offsetParent !== null; });
                 var i = f.indexOf(document.activeElement);

@@ -102,14 +102,15 @@
 
     var NAMES = {
         'index': 'Inicio',
-        'work': 'Work',
+        'work': 'Proyectos',
         'contact': 'Contact | BIO',
         'filma': 'Filma',
         'anacroniss': 'Anacroniss',
         'ember': 'Ember & Oak',
         'types_2023': 'Types 2023',
         'rediseño_id_guretruck': 'Guretruck',
-        'ejemplo_proyecto': 'Proyecto'
+        'oneo': 'Oneo',
+        'En': 'English',
     };
 
     function fileKey(a) {
